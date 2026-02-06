@@ -1,0 +1,304 @@
+// ============================================
+// HEADER STYLES - AGROBUILDGROUP
+// ============================================
+
+// Promo Bar
+.promo-bar {
+    // Mobile-first: one line, compact
+    padding: var(--spacing-xs) 0;
+    background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-secondary-dark) 100%);
+    color: var(--color-white);
+
+    @media (min-width: 768px) {
+        padding: var(--spacing-sm) 0;
+    }
+
+    .container {
+        padding-left: var(--spacing-sm);
+        padding-right: var(--spacing-sm);
+
+        @media (min-width: 768px) {
+            padding-left: var(--spacing-lg);
+            padding-right: var(--spacing-lg);
+        }
+    }
+
+    &__content {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: center;
+        gap: var(--spacing-sm);
+        text-align: center;
+        min-height: 0;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+
+        @media (min-width: 768px) {
+            gap: var(--spacing-md);
+            overflow: visible;
+        }
+    }
+
+    &__icon {
+        font-size: var(--fs-base);
+
+        @media (min-width: 768px) {
+            font-size: var(--fs-lg);
+        }
+    }
+
+    &__text {
+        font-size: 0.7rem;
+        line-height: 1.6;
+        white-space: nowrap;
+        flex-shrink: 0;
+
+        @media (min-width: 768px) {
+            font-size: var(--fs-base);
+            white-space: normal;
+        }
+    }
+
+    &__highlight {
+        font-weight: 600;
+        color: var(--color-primary);
+    }
+
+    &__timer {
+        display: none;
+        align-items: center;
+        gap: 2px;
+        padding: 2px;
+        border-radius: var(--radius-md);
+        // background: var(--color-white);
+        flex-shrink: 0;
+
+        @media (min-width: 768px) {
+            gap: 4px;
+
+        }
+    }
+
+    &__timer-item {
+        // padding: 2px var(--spacing-xs);
+        border-radius: var(--radius-sm);
+        // background: var(--color-gray-100);
+        color: var(--color-white);
+    }
+
+    &__timer-number {
+        font-family: monospace;
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--color-primary);
+
+        @media (min-width: 768px) {
+            font-size: var(--fs-lg);
+        }
+    }
+
+    &__timer-separator {
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--color-dark);
+
+        @media (min-width: 768px) {
+            font-size: inherit;
+        }
+    }
+}
+
+// Main Header
+.header {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: var(--z-fixed);
+    transition: all var(--transition-base);
+
+    &.scrolled {
+        .header__main {
+            backdrop-filter: blur(12px);
+            box-shadow: var(--shadow-md);
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--color-dark);
+        }
+
+        // Invert colors on scroll when background becomes light
+        .header__link {
+            color: var(--color-dark);
+
+            &:hover {
+                color: var(--color-primary);
+            }
+        }
+
+        .header__toggle-line {
+            background: var(--color-dark);
+        }
+
+        .promo-bar {
+            display: none;
+        }
+    }
+
+    &__main {
+        padding: var(--spacing-md) 0;
+        transition: all var(--transition-base);
+        color: var(--color-white); // Default text color on transparent background
+        background: rgba(26, 26, 46, 0.5); // Slight dark tint for readability over hero
+        backdrop-filter: blur(4px);
+    }
+
+    &__nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--spacing-xl);
+    }
+
+    &__logo {
+        font-size: var(--fs-xl);
+        font-weight: 800;
+        color: inherit; // Inherit from header__main
+        letter-spacing: -0.02em;
+        text-decoration: none;
+
+        &-text {
+            color: var(--color-white);
+
+            .scrolled & {
+                color: var(--color-dark);
+            }
+        }
+    }
+
+    // Desktop Menu
+    &__menu {
+        display: none;
+        gap: var(--spacing-xl);
+
+        @media (min-width: 1024px) {
+            display: flex;
+            align-items: center;
+        }
+
+        // Mobile Menu State
+        &--open {
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 70px; // Adjust based on header height
+            right: 0;
+            left: 0;
+            padding: var(--spacing-xl);
+            gap: var(--spacing-lg);
+            background: var(--color-white);
+            box-shadow: var(--shadow-lg);
+            animation: fadeInUp 0.3s ease;
+
+            // Override text color for mobile menu
+            .header__link {
+                color: var(--color-dark);
+                font-size: var(--fs-lg);
+            }
+        }
+    }
+
+    &__item {
+        list-style: none;
+    }
+
+    &__link {
+        font-size: var(--fs-sm);
+        font-weight: 600;
+        color: inherit;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        transition: color var(--transition-fast);
+
+        &:hover {
+            color: var(--color-primary);
+        }
+
+        &.active {
+            color: var(--color-primary);
+        }
+    }
+
+    &__phone {
+        display: none;
+        align-items: center;
+        gap: var(--spacing-sm);
+        font-weight: 600;
+        color: inherit;
+        transition: color var(--transition-fast);
+
+        @media (min-width: 768px) {
+            display: flex;
+        }
+
+        svg {
+            color: var(--color-primary);
+        }
+
+        &:hover {
+            color: var(--color-primary);
+        }
+    }
+
+    // Mobile Toggle
+    &__toggle {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        padding: var(--spacing-sm);
+        background: transparent;
+        border: none;
+        cursor: pointer;
+
+        @media (min-width: 1024px) {
+            display: none;
+        }
+
+        &-line {
+            width: 24px;
+            height: 2px;
+            background: var(--color-white); // Default white
+            border-radius: 2px;
+            transition: all var(--transition-fast);
+
+            .scrolled & {
+                background: var(--color-dark);
+            }
+        }
+
+        // Active State
+        &--active {
+            .header__toggle-line:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+
+            .header__toggle-line:nth-child(2) {
+                opacity: 0;
+            }
+
+            .header__toggle-line:nth-child(3) {
+                transform: rotate(-45deg) translate(5px, -5px);
+            }
+
+            // Force dark color when active (menu is open on white bg)
+            .header__toggle-line {
+                background: var(--color-dark);
+            }
+        }
+    }
+}

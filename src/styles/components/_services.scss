@@ -1,0 +1,158 @@
+// ============================================
+// SERVICES STYLES - Installation with badges
+// ============================================
+/* =================================
+   INSTALLATION SECTION
+   ================================= */
+.installation {
+    padding: var(--section-padding) 0;
+    position: relative;
+}
+
+.installation__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+
+    @media (max-width: 991px) {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+}
+
+.installation__image {
+    position: relative;
+    padding: 40px 20px;
+}
+
+.installation__image img {
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    width: 100%;
+    height: auto;
+}
+
+.installation__badge {
+    position: absolute;
+    background: linear-gradient(135deg, #22c55e 0%, #f97316 100%);
+    color: var(--color-white);
+    padding: 16px 24px;
+    border-radius: var(--radius-md);
+    text-align: center;
+    box-shadow: var(--shadow-lg);
+    z-index: 2;
+
+    @media (max-width: 575px) {
+        padding: 12px 18px;
+    }
+}
+
+.installation__badge--top {
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+
+    @media (max-width: 991px) {
+        top: 20px;
+    }
+}
+
+.installation__badge--bottom {
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, #f97316 0%, #22c55e 100%);
+
+    @media (max-width: 991px) {
+        bottom: 20px;
+    }
+}
+
+.installation__badge-text {
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: block;
+
+    @media (max-width: 575px) {
+        font-size: 12px;
+    }
+}
+
+.installation__content {
+    @media (max-width: 991px) {
+        text-align: center;
+    }
+}
+
+.installation__subtitle {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--color-dark);
+    margin-bottom: 32px;
+    line-height: 1.8;
+
+    @media (max-width: 575px) {
+        font-size: 14px;
+    }
+}
+
+.installation__text {
+    font-size: 16px;
+    color: var(--color-gray);
+    margin-bottom: 24px;
+    line-height: 1.8;
+}
+
+.installation__list {
+    margin-bottom: 32px;
+    list-style: none;
+    padding: 0;
+}
+
+.installation__list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--color-dark);
+    border-bottom: 1px solid var(--color-light);
+
+    @media (max-width: 991px) {
+        justify-content: flex-start;
+        text-align: left;
+    }
+
+    @media (max-width: 575px) {
+        font-size: 14px;
+    }
+}
+
+.installation__list li:last-child {
+    border-bottom: none;
+}
+
+.installation__list svg {
+    color: #22c55e;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.installation__note {
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--color-gray);
+    font-style: italic;
+
+    @media (max-width: 991px) {
+        text-align: center;
+    }
+
+    @media (max-width: 575px) {
+        font-size: 12px;
+    }
+}

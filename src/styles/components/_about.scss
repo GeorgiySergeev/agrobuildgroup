@@ -1,0 +1,185 @@
+// ============================================
+// ABOUT STYLES - Company section
+// ============================================
+.about {
+    &__wrapper {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--spacing-3xl);
+        align-items: center;
+
+        @media (min-width: 1024px) {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+
+    &__image {
+        &-wrapper {
+            position: relative;
+
+            img {
+                border-radius: var(--radius-xl);
+                width: 100%;
+            }
+        }
+
+        &-badge {
+            position: absolute;
+            bottom: var(--spacing-xl);
+            left: var(--spacing-xl);
+            background: var(--color-secondary);
+            color: var(--color-white);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+
+            h4 {
+                font-size: var(--fs-base);
+                color: var(--color-white);
+                margin-bottom: var(--spacing-sm);
+            }
+
+            p {
+                display: flex;
+                align-items: center;
+                gap: var(--spacing-sm);
+                font-size: var(--fs-sm);
+
+                svg {
+                    flex-shrink: 0;
+                }
+
+                strong {
+                    color: var(--color-secondary-light);
+                }
+            }
+        }
+    }
+
+    &__title {
+        font-size: var(--fs-3xl);
+        color: var(--color-white);
+        margin-bottom: var(--spacing-xl);
+
+        @media (min-width: 768px) {
+            font-size: var(--fs-4xl);
+        }
+
+        span {
+            color: var(--color-primary);
+        }
+    }
+
+    &__description {
+        font-size: var(--fs-lg);
+        color: rgba(255, 255, 255, 0.8);
+        margin-bottom: var(--spacing-2xl);
+        line-height: 1.8;
+
+        strong {
+            color: var(--color-white);
+        }
+    }
+
+    &__stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--spacing-xl);
+        margin-bottom: var(--spacing-2xl);
+        padding-bottom: var(--spacing-2xl);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    &__stat {
+        text-align: center;
+        padding-right: var(--spacing-xl);
+        border-right: 1px solid rgba(255, 255, 255, 0.1);
+
+        &:last-child {
+            border-right: none;
+        }
+
+        &-number {
+            display: block;
+            font-size: var(--fs-4xl);
+            font-weight: 700;
+            color: var(--color-white);
+            font-family: var(--font-heading);
+        }
+
+        &-label {
+            font-size: var(--fs-sm);
+            color: rgba(255, 255, 255, 0.7);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        &--text {
+            border-right: none;
+
+            .about__stat-label {
+                font-size: var(--fs-lg);
+                text-transform: none;
+
+                strong {
+                    color: var(--color-white);
+                }
+            }
+        }
+    }
+
+    &__badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--spacing-lg);
+        margin-bottom: var(--spacing-2xl);
+    }
+
+    &__badge {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-md);
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: var(--radius-lg);
+        padding: var(--spacing-md) var(--spacing-lg);
+
+        &-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(244, 121, 32, 0.2);
+            color: var(--color-primary);
+            font-size: var(--fs-lg);
+            border-radius: var(--radius-md);
+
+            &--shield {
+                background: rgba(45, 139, 92, 0.2);
+                color: var(--color-secondary);
+            }
+        }
+
+        span {
+            font-size: var(--fs-sm);
+            color: rgba(255, 255, 255, 0.8);
+
+            strong {
+                color: var(--color-primary);
+            }
+        }
+    }
+
+    &__note {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-sm);
+        margin-top: var(--spacing-lg);
+        font-size: var(--fs-sm);
+        color: rgba(255, 255, 255, 0.6);
+
+        svg {
+            flex-shrink: 0;
+        }
+    }
+}

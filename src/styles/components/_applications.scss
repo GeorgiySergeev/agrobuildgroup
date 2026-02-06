@@ -1,0 +1,72 @@
+// ============================================
+// APPLICATIONS STYLES - Use cases grid
+// ============================================
+.applications {
+    background-image: url('@assets/images/bg-2.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 30px 0;
+
+
+    &__grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--spacing-lg);
+        margin-bottom: var(--spacing-3xl);
+
+
+        @media (min-width: 640px) {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    &__card {
+        background: var(--color-white);
+        border-radius: var(--radius-xl);
+        padding: var(--spacing-xl);
+        text-align: center;
+        box-shadow: var(--shadow-sm);
+        transition: all var(--transition-base);
+
+        &:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+    }
+
+    &__icon {
+        font-size: 2.5rem;
+        margin-bottom: var(--spacing-md);
+    }
+
+    h4 {
+        font-size: var(--fs-base);
+        color: var(--color-dark);
+    }
+
+    &__cta {
+        text-align: center;
+
+        &-text {
+            font-size: var(--fs-lg);
+            margin-bottom: var(--spacing-lg);
+            color: var(--color-gray-700);
+        }
+
+        &-note {
+            margin-top: var(--spacing-lg);
+            font-size: var(--fs-sm);
+            color: var(--color-gray-500);
+        }
+    }
+}
+
+.service-item {
+    border: 1px solid var(--color-primary);
+    border-radius: 10px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
